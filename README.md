@@ -1,0 +1,1 @@
+Flavourstory is a recipe search application built to simplify everyday cooking. It allows users to quickly find recipes with clear ingredients and instructions. This project is part of my development journey, where I focus on building real, practical applications while improving my skills in frontend and backend development.
