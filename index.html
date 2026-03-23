@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavourstory home</title>
+</head>
+
+<body>
+	<nav>
+    <h1>Welcome to Flavourstory</h1>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="flavourstory_about.html">About</a></li>
+    </ul>
+
+</nav>
+<style>
+	body{
+		background-image: url('https://images.unsplash.com/photo-1543362906-acfc16c67564?q=80&w=465&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+	
+	}
+	nav {
+		display: flex;
+}
+</style>
+	<hr>
+    <h2>a cooking site for everyone</h2>
+    <label for="recipe">Search a recipe</label>
+    <input id="recipe">
+    <button onclick="input_recieved()">Go</button>
+    <div id = "display"></div>
+
+</body>
+<script>
+    const display = document.getElementById("display")
+    const recipebook = {
+        "sandwich":{
+            "name":"peanut butter sandwiches",
+            "ingredients":"1.two slices of bread,\n2.some peanut butter,\n3.1/4 cucumber (thinly sliced)",
+            "description":"a quick recipe for a snack or kid's lunchbox ",
+            "recipe":`Lay the two slices of bread on a clean plate or cutting board.
+            Spread a generous layer of peanut butter evenly on one side of each slice.
+            Arrange the thin cucumber slices on top of the peanut butter on one slice.
+            Sprinkle a tiny pinch of salt and pepper (or chili flakes) over the cucumber if desired.
+            Place the second slice of bread on top (peanut butter side down) to make a sandwich.
+            Press gently, cut in half diagonally if you like, and enjoy immediately!`
+
+            },
+		"pasta":{
+			"name":"italian pasta",
+			"ingredients":"1.Pasta \n2.garlic \n3.olive oil",
+			"description":"a quick and tasty option",
+			"recipe":"Boil pasta. Sauté garlic in oil. Mix. Eat."
+			}}
+    function input_recieved(){
+        const recipe = document.getElementById("recipe").value.trim().toLowerCase()
+        let found_recipe = recipebook[recipe]
+        if (found_recipe){
+            const message =
+            "name: " + found_recipe.name + "\n\n" +
+            "Ingredients:\n" + found_recipe.ingredients + "\n\n" +
+            "Description: " + found_recipe.description + "\n\n" +
+            "recipe: "+ found_recipe.recipe;
+            display.innerHTML=`<pre>${message}</pre>`
+            }
+        else if (recipe == ""){
+            display.innerHTML="do not leave the input field blank"
+        }
+        else {
+            display.innerHTML=`sorry, we dont have the ${recipe} recipe yet..`
+    }}
+	document.getElementById("recipe").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        input_recieved();
+    }
+});
+
+
+</script>
+</html>
